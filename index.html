@@ -66,6 +66,11 @@
     border-bottom: 2px solid transparent; transition: color 0.15s, border-color 0.15s;
   }
   .tab-btn:hover { color: var(--midnight); }
+  a.tab-btn { display: inline-flex; align-items: center; text-decoration: none; white-space: nowrap; }
+  @media (min-width: 681px) and (max-width: 870px) {
+    nav { overflow-x: auto; }
+    .tab-btn { flex-shrink: 0; padding-inline: .55rem; }
+  }
   .tab-btn.active { color: var(--midnight); border-bottom-color: var(--acc); }
 
   .page { display: none; }
@@ -264,6 +269,7 @@
   <button class="tab-btn" onclick="showTab('research')">Research</button>
   <button class="tab-btn" onclick="showTab('talks')">Talks</button>
   <button class="tab-btn" onclick="showTab('teaching')">Teaching</button>
+  <a class="tab-btn" href="https://jwchoi-lab.github.io/weekly-posterior/" target="_blank" rel="noopener noreferrer">Reading Group</a>
   <button class="tab-btn" onclick="showTab('contact')">Contact</button>
 </nav>
 
@@ -287,6 +293,7 @@
           <a href="cv.pdf">CV</a>
           <a href="https://scholar.google.com/citations?hl=en&user=3Ltr0akAAAAJ" target="_blank">Google Scholar</a>
           <a href="https://github.com/jwchoi-lab/" target="_blank">GitHub</a>
+          <a href="https://jwchoi-lab.github.io/weekly-posterior/" target="_blank" rel="noopener noreferrer">Reading Group</a>
           <!-- <a href="/ko/" hreflang="ko">한국어</a> -->
         </div>
       </div>
@@ -671,10 +678,10 @@
 <script>
   function showTab(name) {
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('button.tab-btn').forEach(b => b.classList.remove('active'));
     document.getElementById('page-' + name).classList.add('active');
     const labels = ['home','research','talks','teaching','contact'];
-    document.querySelectorAll('.tab-btn')[labels.indexOf(name)].classList.add('active');
+    document.querySelectorAll('button.tab-btn')[labels.indexOf(name)].classList.add('active');
     window.scrollTo(0, 0);
   }
 </script>
